@@ -1,0 +1,4 @@
+/* Adjustments for running inside Claude's page frame. */
+.shell {
+  height: 100%;
+}

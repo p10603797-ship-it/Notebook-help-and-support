@@ -14,3 +14,4 @@ playwright/.cache
 .vscode/*
 !.vscode/extensions.json
 .idea
+hosted-dist

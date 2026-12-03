@@ -11,6 +11,7 @@ import {
   Monitor,
   Moon,
   Sun,
+  ShieldCheck,
   Trash2,
   User,
   Volume2,
@@ -19,11 +20,12 @@ import { friendlyError } from '../../lib/errors';
 import { getThemePref, prefs, setThemePref, type ThemePref } from '../../lib/prefs';
 import { notificationPermission, requestNotificationPermission } from '../../lib/notify';
 import { normalizeUsername, validateDisplayName, validatePassword, validateUsername } from '../../lib/validation';
-import { supabase } from '../../lib/supabase';
+import { HOSTED } from '../../lib/platform';
 import { useDebounced } from '../../hooks';
 import {
   changePassword,
   deleteMyAccount,
+  isUsernameAvailable,
   removeMyAvatar,
   signOut,
   updateProfile,
@@ -63,9 +65,12 @@ export function SettingsPanel() {
       return;
     }
     let cancelled = false;
-    supabase.rpc('username_available', { p_username: debounced }).then(({ data }) => {
-      if (!cancelled) setTaken(data === false);
-    });
+    isUsernameAvailable(debounced).then(
+      (free) => {
+        if (!cancelled) setTaken(!free);
+      },
+      () => undefined,
+    );
     return () => {
       cancelled = true;
     };
@@ -245,8 +250,8 @@ export function SettingsPanel() {
         </div>
 
         <div className="panel-section">
-          <h3>Notifications & chat</h3>
-          <div className="setting-row">
+          <h3>{HOSTED ? 'Chat' : 'Notifications & chat'}</h3>
+          {!HOSTED && <div className="setting-row">
             <span className="icon-wrap">
               <Bell size={18} />
             </span>
@@ -257,7 +262,7 @@ export function SettingsPanel() {
               <span className="sub">Alerts when a message arrives while the app is in the background</span>
             </span>
             <Switch checked={notifOn} onChange={(v) => void toggleNotifications(v)} label="Desktop notifications" />
-          </div>
+          </div>}
           <div className="setting-row">
             <span className="icon-wrap">
               <Volume2 size={18} />
@@ -300,6 +305,19 @@ export function SettingsPanel() {
 
         <div className="panel-section">
           <h3>Account</h3>
+          {HOSTED ? (
+            <div className="setting-row">
+              <span className="icon-wrap">
+                <ShieldCheck size={18} />
+              </span>
+              <span className="text">
+                <span className="title" style={{ display: 'block' }}>
+                  Signed in with your Claude account
+                </span>
+                <span className="sub">No password needed. Your messages are encrypted so only the people in each chat can read them.</span>
+              </span>
+            </div>
+          ) : (<>
           <div className="setting-row">
             <span className="icon-wrap">
               <Mail size={18} />
@@ -335,12 +353,13 @@ export function SettingsPanel() {
               <span className="title">Sign out</span>
             </span>
           </button>
+          </>)}
           <button type="button" className="setting-row danger" onClick={() => setShowDelete(true)}>
             <span className="icon-wrap">
               <Trash2 size={18} />
             </span>
             <span className="text">
-              <span className="title">Delete account</span>
+              <span className="title">{HOSTED ? 'Delete my Parley profile' : 'Delete account'}</span>
             </span>
           </button>
         </div>
@@ -427,7 +446,7 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState<string | null>(null);
   return (
     <Modal
-      title="Delete your account?"
+      title={HOSTED ? 'Delete your Parley profile?' : 'Delete your account?'}
       onClose={onClose}
       busy={busy}
       actions={
@@ -458,7 +477,7 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
       <div className="stack">
         {error && <Alert>{error}</Alert>}
         <p style={{ margin: 0 }}>
-          This permanently deletes your profile and removes you from every group. Messages you've already sent stay visible to the people you
+          This permanently deletes your {HOSTED ? 'Parley ' : ''}profile and removes you from every group. Messages you've already sent stay visible to the people you
           sent them to, marked as from a deleted account. This can't be undone.
         </p>
         <TextField label='Type "DELETE" to confirm' value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" />

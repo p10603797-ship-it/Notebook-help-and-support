@@ -160,6 +160,12 @@ export async function signOut() {
   navigate('/login', { replace: true });
 }
 
+/** Is this username free (or already mine)? */
+export async function isUsernameAvailable(username: string): Promise<boolean> {
+  const { data } = await supabase.rpc('username_available', { p_username: username });
+  return data !== false;
+}
+
 export async function updateProfile(fields: { display_name?: string; username?: string; about?: string }) {
   const id = useAuth.getState().userId;
   if (!id) throw new Error('Please sign in again.');

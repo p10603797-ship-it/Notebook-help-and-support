@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, Download, Info, X } from 'lucide-react';
-import { dismissToast, useUI } from '../../store/ui';
-import { attachmentUrl } from '../../lib/storage';
+import { dismissToast, toastError, useUI } from '../../store/ui';
+import { downloadAttachment } from '../../lib/storage';
+import { friendlyError } from '../../lib/errors';
 import { Avatar } from './Avatar';
 import { Button, IconButton } from './Button';
 import { Modal } from './Modal';
@@ -97,8 +98,9 @@ export function LightboxLayer() {
     if (!lb.downloadPath) return;
     setDownloading(true);
     try {
-      const url = await attachmentUrl(lb.downloadPath, lb.name);
-      window.location.href = url;
+      await downloadAttachment(lb.downloadPath, lb.name);
+    } catch (err) {
+      toastError(friendlyError(err, "Couldn't download the photo."));
     } finally {
       setDownloading(false);
     }

@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth, signOut } from '../../store/auth';
+import { HOSTED } from '../../lib/platform';
 import { useChat } from '../../store/chat';
 import { openSidePanel, useUI } from '../../store/ui';
 import { getThemePref, setThemePref } from '../../lib/prefs';
@@ -71,7 +72,9 @@ export function Sidebar({ activeId }: { activeId: string | null }) {
             { label: 'New group', icon: <Users size={18} />, onSelect: () => openSidePanel('new-group') },
             { label: 'Settings', icon: <Settings size={18} />, onSelect: () => openSidePanel('settings') },
             { label: dark ? 'Light mode' : 'Dark mode', icon: dark ? <Sun size={18} /> : <Moon size={18} />, onSelect: toggleTheme },
-            { label: 'Sign out', icon: <LogOut size={18} />, onSelect: () => void signOut(), danger: true, separatorBefore: true },
+            ...(HOSTED
+              ? []
+              : [{ label: 'Sign out', icon: <LogOut size={18} />, onSelect: () => void signOut(), danger: true, separatorBefore: true }]),
           ]}
         />
       </header>

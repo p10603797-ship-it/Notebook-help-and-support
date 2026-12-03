@@ -15,10 +15,47 @@ You don't need to run a server yourself.
 | --- | --- | --- | --- |
 | ![Sign-up page](docs/screenshots/sign-up.jpg) | ![iPad layout](docs/screenshots/ipad.jpg) | ![Chat list on a phone](docs/screenshots/phone-list.jpg) | ![Conversation on a phone](docs/screenshots/phone-chat.jpg) |
 
+## Use it now with nothing to set up (works on an iPad)
+
+There is a ready-to-use copy of Parley that runs **inside Claude**, so there is nothing to install, host or configure.
+It works in Safari or the Claude app on an iPad, as well as on phones and computers.
+
+**Open it:** <https://claude.ai/artifact/MRxQ2TKGmJ5P6AXopBRaW2>
+
+1. Open the link while signed in to Claude. The first time, pick the name and username friends will see you by
+   (your Claude name is suggested). There is no password: your Claude sign-in is your Parley account.
+2. To chat with friends, invite each of them: open the link, tap **Share**, enter their email address and give them
+   **Editor** access. They need a Claude account. Someone with only view access sees a message explaining this.
+3. Friends open the same link, pick their own name, and find each other by username (tap the pencil icon for a new chat).
+
+| iPad, upright | iPad, sideways |
+| --- | --- |
+| ![Parley inside Claude on an iPad held upright](docs/screenshots/claude-ipad.jpg) | ![Parley inside Claude on an iPad held sideways](docs/screenshots/claude-ipad-landscape.jpg) |
+
+**How it differs from the Supabase version**
+
+- **Sign-in comes from Claude**, so there is no sign-up form, password or "Sign out". To stop using it, close the page;
+  to remove yourself, use **Settings → Delete my Parley profile**.
+- **Messages are encrypted on each person's device.** Messages, photos, files, and group names and pictures are locked
+  with keys that only the members of that chat hold, so nobody else using this Parley can read them, and people added to
+  a group later can't read what was said before they joined. Your private key is kept in your own private storage in
+  Claude, so your chats open on any device where you're signed in. Display names, usernames, profile pictures and
+  "About" text are visible to everyone who uses this copy, so people can find each other.
+- **Who can change it:** everyone you invite as Editor can also publish changes to the page itself, so only invite
+  people you trust (an Editor could publish a different version of the app).
+- **Files:** photos are shrunk before sending; other files can be up to 5 MB. Tapping a file asks Claude to save it.
+- **Notifications** (a sound and a pop-up) appear while Parley is open. It can't alert you when it's closed.
+- **Storage** is generous for a circle of friends; photos and files use the most space.
+
+The code for this version is in `src/hosted/` (it reuses all the screens from `src/components/`). To rebuild it after
+changing the code, run `npm run build:hosted`; the result is `hosted-dist/parley.js` and `hosted-dist/parley.css`,
+which are published together with `src/hosted/page.html`.
+
 ---
 
 ## Contents
 
+0. [Use it now with nothing to set up (works on an iPad)](#use-it-now-with-nothing-to-set-up-works-on-an-ipad)
 1. [Features](#features)
 2. [Set it up (about 15 minutes)](#set-it-up-about-15-minutes)
 3. [Put it on the internet](#put-it-on-the-internet)
@@ -270,6 +307,16 @@ npm run test:e2e
 The app must be configured with `.env.local` (it starts the dev server automatically). To test a deployed copy, set
 `E2E_BASE_URL`, e.g. `E2E_BASE_URL=https://staging.example.com npm run test:e2e`.
 
+**Tests for the version that runs inside Claude** — the same flows against the hosted build, with Claude's database,
+sign-in and presence replaced by a small local stand-in (`tests/hosted/mock-server.mjs`), so no Supabase is needed.
+They also check that messages are stored encrypted, that people can't read each other's private keys or change each
+other's profiles, that someone who leaves a group can't read later messages, and the layout on desktop, iPad (upright,
+sideways and iPad mini) and phone (16 tests). Screenshots are saved to `test-results/hosted-screenshots/`.
+
+```bash
+npm run test:hosted
+```
+
 ---
 
 ## Developing with a local database (optional)
@@ -321,6 +368,7 @@ npx supabase db push
 │   │   ├── chat/               Conversation header, messages, bubbles, composer, emoji picker
 │   │   ├── panels/             New chat, new group, settings, contact & group info
 │   │   └── ui/                 Buttons, avatars, menus, dialogs, toasts…
+│   ├── hosted/                 The version that runs inside Claude: encryption, Claude database adapter, start-up
 │   ├── services/
 │   │   ├── chatActions.ts      Everything that reads or changes chats and messages
 │   │   └── realtime.ts         Live updates, typing, online status, notifications
@@ -329,7 +377,8 @@ npx supabase db push
 │   └── styles/                 Design tokens (colours/themes), components, layout
 ├── tests/
 │   ├── backend/                Security and permission tests against the database
-│   └── e2e/                    Browser tests of all main user flows
+│   ├── e2e/                    Browser tests of all main user flows
+│   └── hosted/                 Browser tests of the Claude version, with a local stand-in for Claude
 ├── public/                     Icons, web-app manifest, hosting redirect rules
 ├── vercel.json, netlify.toml   Hosting settings
 └── docs/screenshots/           Images used in this README
@@ -345,6 +394,8 @@ npx supabase db push
 | `npm run typecheck` | Check the code for mistakes without building |
 | `npm run test:backend` | Run the database security tests |
 | `npm run test:e2e` | Run the browser tests |
+| `npm run build:hosted` | Build the version that runs inside Claude into `hosted-dist/` |
+| `npm run test:hosted` | Build it and run its browser tests (needs nothing else) |
 
 ---
 

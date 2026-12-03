@@ -22,7 +22,7 @@ import { isJumboEmoji } from '../../lib/emoji';
 import { isAudioType, isImageType, isVideoType } from '../../lib/images';
 import { attachmentLabel } from '../../lib/messageText';
 import { renderRichText } from '../../lib/richText';
-import { attachmentUrl } from '../../lib/storage';
+import { attachmentUrl, downloadAttachment } from '../../lib/storage';
 import { friendlyError } from '../../lib/errors';
 import { useCanHover } from '../../hooks';
 import { useAuth } from '../../store/auth';
@@ -380,13 +380,7 @@ function FileCard({ m, sending }: { m: Message; sending: boolean }) {
     if (!m.attachment_path || busy) return;
     setBusy(true);
     try {
-      const url = await attachmentUrl(m.attachment_path, name);
-      const a = document.createElement('a');
-      a.href = url;
-      a.rel = 'noopener';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      await downloadAttachment(m.attachment_path, name);
     } catch (err) {
       toastError(friendlyError(err, "Couldn't download the file."));
     } finally {

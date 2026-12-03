@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "test:backend": "node --test --test-reporter=spec tests/backend/backend.test.mjs"
+    "test:backend": "node --test --test-reporter=spec tests/backend/backend.test.mjs",
+    "build:hosted": "vite build --config vite.hosted.config.ts",
+    "test:hosted": "npm run build:hosted && playwright test -c playwright.hosted.config.ts"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,20 @@
+<title>Parley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="stylesheet" href="parley.css">
+<style>
+/* The page Claude serves for Parley. The app itself is parley.js + parley.css (npm run build:hosted). */
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html,body{height:100%;margin:0;background:light-dark(#ffffff,#14131f)}
+#root{height:100%}
+.boot{height:100%;display:grid;place-items:center;font:600 15px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:light-dark(#5b5872,#a9a6c2)}
+.boot span{display:inline-flex;align-items:center;gap:10px}
+.boot i{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:boot-spin .8s linear infinite}
+@keyframes boot-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.boot i{animation:none}}
+</style>
+<div id="root"><div class="boot" role="status"><span><i></i>Opening Parley…</span></div></div>
+<script type="module" src="parley.js"></script>

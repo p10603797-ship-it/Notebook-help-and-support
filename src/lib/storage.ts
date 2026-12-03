@@ -35,6 +35,17 @@ export async function attachmentUrl(path: string, download?: string): Promise<st
   }
 }
 
+/** Save an attachment to the device. */
+export async function downloadAttachment(path: string, name: string) {
+  const url = await attachmentUrl(path, name);
+  const a = document.createElement('a');
+  a.href = url;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
 /** Make a file name safe for storage paths while keeping it readable. */
 export function safeFileName(name: string) {
   const dot = name.lastIndexOf('.');

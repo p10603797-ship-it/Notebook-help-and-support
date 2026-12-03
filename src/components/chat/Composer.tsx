@@ -93,7 +93,7 @@ export function Composer({ conv, file, setFile }: Props) {
   const pickFile = (f: File | undefined | null) => {
     if (!f) return;
     if (f.size > MAX_ATTACHMENT_BYTES) {
-      toastError(`“${f.name}” is too large. Files can be at most 25 MB.`);
+      toastError(`“${f.name}” is too large. Files can be at most ${formatBytes(MAX_ATTACHMENT_BYTES)}.`);
       return;
     }
     if (editing) cancelContext();

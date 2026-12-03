@@ -37,9 +37,24 @@ export function setThemePref(t: ThemePref) {
   applyTheme(t);
 }
 
+let hostTheme: 'light' | 'dark' | null = null;
+let applied: 'light' | 'dark' | null = null;
+
+/** The theme this app last put on <html> (to tell it apart from one set by the host). */
+export function appliedTheme() {
+  return applied;
+}
+
+/** The theme the surrounding app (Claude) asked for, used when the preference is "system". */
+export function setHostTheme(t: 'light' | 'dark' | null) {
+  hostTheme = t;
+}
+
 export function applyTheme(t: ThemePref = getThemePref()) {
-  const dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const system = hostTheme ? hostTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = t === 'dark' || (t === 'system' && system);
+  applied = dark ? 'dark' : 'light';
+  document.documentElement.dataset.theme = applied;
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#14131f' : '#ffffff'));
 }
 
