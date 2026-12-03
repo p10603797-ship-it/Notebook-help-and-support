@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Parley design tokens — change colours here to re-brand the whole app.
+   ========================================================================== */
+
+:root {
+  --font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+
+  /* Brand */
+  --brand-1: #6a4cff;
+  --brand-2: #9d5bf5;
+  --brand-3: #ff7a59;
+  --brand-gradient: linear-gradient(135deg, #7a5cff 0%, #9d5bf5 55%, #ff7a59 100%);
+
+  /* Radius, spacing, motion */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 999px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 120ms;
+  --t: 200ms;
+  --t-slow: 320ms;
+
+  --sidebar-w: 380px;
+  --info-w: 360px;
+  --header-h: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- Light theme ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f1fa;
+  --surface: #ffffff;
+  --surface-2: #f7f5fd;
+  --surface-3: #efecf9;
+  --surface-hover: #f3f0fc;
+  --surface-active: #ebe6ff;
+  --border: #e7e3f3;
+  --border-strong: #d6d0ea;
+  --text: #17152b;
+  --text-2: #57536f;
+  --text-3: #8d89a6;
+  --text-on-brand: #ffffff;
+  --primary: #6a4cff;
+  --primary-hover: #5a3cf0;
+  --primary-soft: #efeaff;
+  --primary-soft-text: #5134e0;
+  --accent: #ff6b47;
+  --accent-soft: #fff0eb;
+  --success: #14a970;
+  --warning: #e59a0b;
+  --danger: #e0434b;
+  --danger-soft: #fdecec;
+  --focus: 0 0 0 3px rgba(106, 76, 255, 0.28);
+
+  --chat-bg: #f4f2fb;
+  --chat-pattern: rgba(106, 76, 255, 0.06);
+  --bubble-out: linear-gradient(135deg, #6a4cff 0%, #8452f7 100%);
+  --bubble-out-solid: #6f4ffd;
+  --bubble-out-text: #ffffff;
+  --bubble-out-meta: rgba(255, 255, 255, 0.78);
+  --bubble-in: #ffffff;
+  --bubble-in-text: #17152b;
+  --bubble-in-meta: #8d89a6;
+  --bubble-shadow: 0 1px 2px rgba(23, 21, 43, 0.06), 0 1px 1px rgba(23, 21, 43, 0.04);
+  --quote-out: rgba(255, 255, 255, 0.16);
+  --quote-in: #f3f0fc;
+  --read-tick: #9ff5d4;
+  --system-bg: rgba(255, 255, 255, 0.85);
+
+  --shadow-sm: 0 1px 2px rgba(23, 21, 43, 0.06);
+  --shadow-md: 0 6px 24px rgba(30, 20, 80, 0.1), 0 2px 6px rgba(30, 20, 80, 0.06);
+  --shadow-lg: 0 24px 64px rgba(30, 20, 80, 0.18), 0 6px 16px rgba(30, 20, 80, 0.08);
+  --overlay: rgba(20, 16, 40, 0.42);
+  --skeleton: #ece8f7;
+  --skeleton-shine: #f6f4fc;
+}
+
+/* ---------- Dark theme ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0a12;
+  --surface: #14131f;
+  --surface-2: #1a1928;
+  --surface-3: #222034;
+  --surface-hover: #1e1c2e;
+  --surface-active: #2a2546;
+  --border: #262438;
+  --border-strong: #35324d;
+  --text: #f2f0fb;
+  --text-2: #b4b0cc;
+  --text-3: #7d7998;
+  --primary: #8b74ff;
+  --primary-hover: #9d89ff;
+  --primary-soft: #241f45;
+  --primary-soft-text: #c2b6ff;
+  --accent: #ff7f5e;
+  --accent-soft: #3a2220;
+  --success: #2fd08f;
+  --warning: #f5b544;
+  --danger: #ff5c63;
+  --danger-soft: #3a1c22;
+  --focus: 0 0 0 3px rgba(139, 116, 255, 0.4);
+
+  --chat-bg: #0f0e18;
+  --chat-pattern: rgba(139, 116, 255, 0.05);
+  --bubble-out: linear-gradient(135deg, #5d43ee 0%, #7a4ae6 100%);
+  --bubble-out-solid: #6346ea;
+  --bubble-in: #1d1b2d;
+  --bubble-in-text: #f2f0fb;
+  --bubble-in-meta: #8f8baa;
+  --bubble-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --quote-out: rgba(255, 255, 255, 0.14);
+  --quote-in: #26233a;
+  --read-tick: #8ff0cc;
+  --system-bg: rgba(29, 27, 45, 0.9);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --overlay: rgba(4, 3, 10, 0.62);
+  --skeleton: #1f1d2e;
+  --skeleton-shine: #29263b;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes bounce-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  30% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+}
