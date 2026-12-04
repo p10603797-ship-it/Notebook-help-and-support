@@ -104,8 +104,9 @@ export async function start() {
         useAuth.setState({ phase: 'read-only', status: 'signed-out' });
         return;
       }
-      const suggested = (await rt.user!.name().catch(() => '')) || '';
-      useAuth.setState({ phase: 'onboarding', status: 'signed-in', suggestedName: suggested.slice(0, 50) });
+      // Parley doesn't ask Claude for people's real names (anyone with the link could look them up),
+      // so everyone types the name they want to be shown.
+      useAuth.setState({ phase: 'onboarding', status: 'signed-in', suggestedName: '' });
       return;
     }
     await loadIdentity(uid, keys, prof);

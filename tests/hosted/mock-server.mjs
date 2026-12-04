@@ -36,11 +36,14 @@ function err(code, message) {
   return { code, message };
 }
 
-/** Parley's declared rules: profiles/{self} write, data/users/{self} private, everything else interact. */
+/**
+ * Parley's declared rules: nothing is readable below the `interact` level (so someone who opens a
+ * public link sees nothing), profiles/{self} is each person's to write, data/users/{self} is private.
+ */
 function canRead(uid, p) {
   const s = p.split('/');
   if (s[0] === 'data' && s[1] === 'users') return s[2] === uid;
-  return true;
+  return !readOnly.has(uid);
 }
 function canWrite(uid, p) {
   if (readOnly.has(uid)) return false;

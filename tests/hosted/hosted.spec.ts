@@ -43,7 +43,8 @@ async function open(
     hasTouch: opts.touch,
     isMobile: opts.phone,
   });
-  const cfg = { uid: who.uid, name: who.name, canWrite: opts.canWrite ?? true, isOwner: who === alice };
+  // Parley doesn't ask Claude for names, so the stand-in has none to give.
+  const cfg = { uid: who.uid, name: '', canWrite: opts.canWrite ?? true, isOwner: who === alice };
   // Claude marks <html> with the viewer's theme before the page's scripts run.
   const theme = opts.theme
     ? `document.addEventListener('readystatechange', () => { if (document.readyState === 'interactive') document.documentElement.dataset.theme = '${opts.theme}'; });`
@@ -63,8 +64,8 @@ async function shot(page: Page, name: string) {
 
 async function onboard(page: Page, u: Person, screenshot?: string) {
   await expect(page.getByRole('heading', { name: 'Welcome to Parley' })).toBeVisible();
-  // The name from Claude is offered, and a username is suggested from it.
-  await expect(page.getByLabel('Display name')).toHaveValue(u.name);
+  await page.getByLabel('Display name').fill(u.name);
+  // A username is suggested from the name.
   await expect(page.getByLabel('Username')).toHaveValue(u.username);
   await expect(page.getByText('✓ Available')).toBeVisible();
   if (screenshot) await shot(page, screenshot);
@@ -136,6 +137,7 @@ test.describe.serial('Parley inside Claude', () => {
 
     // Usernames are unique: Cara can't take Bob's.
     await expect(C.page.getByRole('heading', { name: 'Welcome to Parley' })).toBeVisible();
+    await C.page.getByLabel('Display name').fill(cara.name);
     await C.page.getByLabel('Username').fill(bob.username);
     await expect(C.page.getByText('That username is already taken.')).toBeVisible();
     await C.page.getByLabel('Username').fill(cara.username);
@@ -147,15 +149,23 @@ test.describe.serial('Parley inside Claude', () => {
     await shot(A.page, 'h01-ready');
   });
 
-  test('2. the same Claude account on another device signs straight in', async ({ browser }) => {
+  test('2. the same Claude account on another device signs straight in', async ({ browser, request }) => {
     const other = await open(browser, bob, { viewport: { width: 820, height: 1180 }, touch: true });
     await expectReady(other.page, bob);
     await other.ctx.close();
 
-    // Someone who only has view access is told how to get in.
-    const viewer = await open(browser, person('Dana', 'Viewer'), { canWrite: false });
+    // Someone who opens a public link (view access only) is told how to get in, and can't see
+    // anyone's profile or chats.
+    const dana = person('Dana', 'Viewer');
+    await request.get(`/__readonly?uid=${dana.uid}`);
+    const viewer = await open(browser, dana, { canWrite: false });
     await expect(viewer.page.getByRole('heading', { name: "You can't send messages yet" })).toBeVisible();
     await shot(viewer.page, 'h02-view-only');
+    const prof = await api(viewer.page, dana.uid, { op: 'get', path: `profiles/${bob.uid}` });
+    expect(prof.ok && prof.exists).toBe(false);
+    const list = (await api(viewer.page, dana.uid, { op: 'query', collection: 'profiles' })) as unknown as { docs: unknown[] };
+    expect(list.docs).toHaveLength(0);
+    await expect(viewer.page.locator('.person, .conv')).toHaveCount(0);
     await viewer.ctx.close();
   });
 

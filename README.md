@@ -22,11 +22,16 @@ It works in Safari or the Claude app on an iPad, as well as on phones and comput
 
 **Open it:** <https://claude.ai/artifact/MRxQ2TKGmJ5P6AXopBRaW2>
 
-1. Open the link while signed in to Claude. The first time, pick the name and username friends will see you by
-   (your Claude name is suggested). There is no password: your Claude sign-in is your Parley account.
+1. Open the link while signed in to Claude. The first time, pick the name and username friends will see you by.
+   There is no password: your Claude sign-in is your Parley account.
 2. To chat with friends, invite each of them: open the link, tap **Share**, enter their email address and give them
    **Editor** access. They need a Claude account. Someone with only view access sees a message explaining this.
 3. Friends open the same link, pick their own name, and find each other by username (tap the pencil icon for a new chat).
+
+**Making the link public.** You can turn on a public link in the **Share** menu so anyone can open the page, but
+Claude only lets people you've invited by email as **Editor** send messages. Anyone else who opens the public link
+sees a screen asking them to request an invite, and can't see anyone's name, profile or chats. So a public link works
+as a front door: share it widely, then invite the people who ask to join.
 
 | iPad, upright | iPad, sideways |
 | --- | --- |
